@@ -15,7 +15,7 @@ services:
     name: agrimind-frontend
     env: static
     buildCommand: npm install && npm run build
-    publishPath: dist
+    publishDir: dist
     rootDir: frontend
     routes:
       - type: rewrite
