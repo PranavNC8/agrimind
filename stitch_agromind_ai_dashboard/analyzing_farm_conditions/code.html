@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroMind - Loading AI Predictions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "secondary": "#575e70",
+                        "inverse-surface": "#2a313d",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#62df7d",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#62df7d",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "surface-container-highest": "#dce2f3",
+                        "on-tertiary-fixed": "#191c1d",
+                        "on-secondary-container": "#5c6274",
+                        "on-surface-variant": "#3e4a3d",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "background": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fcfdfe",
+                        "surface-container": "#e7eefe",
+                        "on-surface": "#151c27",
+                        "surface": "#f9f9ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary-container": "#00873a",
+                        "tertiary-container": "#737576",
+                        "surface-dim": "#d3daea",
+                        "secondary-fixed": "#dce2f7",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#7ffc97",
+                        "on-primary-fixed-variant": "#005320",
+                        "outline": "#6e7b6c",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed": "#002109",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "on-secondary-fixed": "#141b2b",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#f7fff2",
+                        "tertiary": "#5a5c5d",
+                        "secondary-container": "#d9dff5",
+                        "surface-variant": "#dce2f3",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-tint": "#006e2d",
+                        "primary": "#006b2c",
+                        "surface-container-low": "#f0f3ff",
+                        "outline-variant": "#bdcaba",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-background": "#151c27",
+                        "on-secondary-fixed-variant": "#404758"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "32px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            80%, 100% { transform: scale(2.5); opacity: 0; }
+        }
+        .fade-text {
+            animation: fade-text 8s infinite;
+        }
+        @keyframes fade-text {
+            0%, 20% { content: 'Analyzing Soil Conditions...'; opacity: 1; }
+            25%, 45% { content: 'Fetching Weather Data...'; opacity: 1; }
+            50%, 70% { content: 'Running AI Prediction...'; opacity: 1; }
+            75%, 95% { content: 'Generating Recommendations...'; opacity: 1; }
+            100% { content: 'Analyzing Soil Conditions...'; opacity: 1; }
+        }
+        /* Custom progress bar animation */
+        .progress-bar-fill {
+            animation: progress-fill 8s linear infinite;
+        }
+        @keyframes progress-fill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body class="h-full bg-background flex items-center justify-center m-0 overflow-hidden font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<div class="relative w-full max-w-md mx-auto p-margin-desktop flex flex-col items-center justify-center text-center z-10">
+<!-- Logo Area -->
+<div class="mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-[40px] text-primary" data-icon="energy_savings_leaf" style="font-variation-settings: 'FILL' 1;">energy_savings_leaf</span>
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">AgroMind</span>
+</div>
+<!-- Central Animation -->
+<div class="relative w-32 h-32 mb-stack-lg flex items-center justify-center">
+<!-- Pulsing Rings -->
+<div class="absolute inset-0 rounded-full border-2 border-primary pulse-ring"></div>
+<div class="absolute inset-0 rounded-full border-2 border-primary pulse-ring" style="animation-delay: 1s;"></div>
+<!-- Central Icon Container -->
+<div class="relative z-10 bg-surface-container-lowest rounded-full p-6 shadow-[0_12px_24px_rgba(17,24,39,0.04)] border border-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px] text-primary animate-spin" data-icon="sync" style="animation-duration: 3s;">sync</span>
+</div>
+</div>
+<!-- Status Text -->
+<div class="h-8 mb-stack-sm flex items-center justify-center w-full">
+<p class="font-body-lg text-body-lg text-on-surface font-medium transition-opacity duration-300" id="status-text">Analyzing Soil Conditions...</p>
+</div>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-stack-lg">Please wait while we process</p>
+<!-- Progress Bar -->
+<div class="w-full max-w-[240px] h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary progress-bar-fill rounded-full"></div>
+</div>
+</div>
+<!-- Ambient Background Elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-container rounded-full opacity-[0.03] blur-3xl"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-container rounded-full opacity-[0.02] blur-3xl"></div>
+</div>
+<script>
+        // Simple script to cycle through status messages
+        const statuses = [
+            'Analyzing Soil Conditions...',
+            'Fetching Weather Data...',
+            'Running AI Prediction...',
+            'Generating Recommendations...'
+        ];
+        let currentIndex = 0;
+        const statusElement = document.getElementById('status-text');
+
+        setInterval(() => {
+            // Fade out
+            statusElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % statuses.length;
+                statusElement.textContent = statuses[currentIndex];
+                // Fade in
+                statusElement.style.opacity = '1';
+            }, 300); // Wait for fade out to complete before changing text
+        }, 2000); // Change every 2 seconds to match the 8s total animation cycle
+    </script>
+</body></html>

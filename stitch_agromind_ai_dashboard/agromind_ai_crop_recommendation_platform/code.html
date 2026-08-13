@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroMind - AI Crop Recommendation Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "secondary": "#575e70",
+                      "inverse-surface": "#2a313d",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#62df7d",
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#62df7d",
+                      "secondary-fixed-dim": "#c0c6db",
+                      "surface-container-highest": "#dce2f3",
+                      "on-tertiary-fixed": "#191c1d",
+                      "on-secondary-container": "#5c6274",
+                      "on-surface-variant": "#3e4a3d",
+                      "tertiary-fixed-dim": "#c5c7c8",
+                      "background": "#f9f9ff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-container": "#fcfdfe",
+                      "surface-container": "#e7eefe",
+                      "on-surface": "#151c27",
+                      "surface": "#f9f9ff",
+                      "inverse-on-surface": "#ebf1ff",
+                      "primary-container": "#00873a",
+                      "tertiary-container": "#737576",
+                      "surface-dim": "#d3daea",
+                      "secondary-fixed": "#dce2f7",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#7ffc97",
+                      "on-primary-fixed-variant": "#005320",
+                      "outline": "#6e7b6c",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f9f9ff",
+                      "on-primary-fixed": "#002109",
+                      "on-tertiary-fixed-variant": "#454748",
+                      "on-secondary-fixed": "#141b2b",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#f7fff2",
+                      "tertiary": "#5a5c5d",
+                      "secondary-container": "#d9dff5",
+                      "surface-variant": "#dce2f3",
+                      "surface-container-high": "#e2e8f8",
+                      "surface-tint": "#006e2d",
+                      "primary": "#006b2c",
+                      "surface-container-low": "#f0f3ff",
+                      "outline-variant": "#bdcaba",
+                      "tertiary-fixed": "#e1e3e4",
+                      "on-background": "#151c27",
+                      "on-secondary-fixed-variant": "#404758"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "stack-lg": "32px",
+                      "container-max": "1280px",
+                      "unit": "4px",
+                      "gutter": "24px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #ffffff;
+            color: #151c27;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .ambient-shadow {
+            box-shadow: 0px 12px 24px rgba(17, 24, 39, 0.04);
+        }
+
+        .premium-button {
+            background: linear-gradient(180deg, #006b2c 0%, #005320 100%);
+            box-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .premium-button:hover {
+            transform: translateY(-1px);
+            box-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.2), 0px 4px 12px rgba(0, 107, 44, 0.2);
+        }
+        
+        .premium-input:focus {
+            border-color: #006b2c;
+            box-shadow: 0 0 0 4px rgba(0, 107, 44, 0.1);
+        }
+        
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #006b2c;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #E5E7EB;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="bg-surface-container-lowest border-b border-surface-variant w-full h-16 flex items-center justify-center sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-2" href="#">
+<span class="text-headline-md font-headline-md font-bold text-primary">🌱 AgroMind</span>
+</a>
+<span class="hidden md:block text-label-sm font-label-sm text-secondary bg-surface-container-high px-2 py-1 rounded">AI Crop Recommendation Platform</span>
+</div>
+<!-- Right Badges -->
+<div class="hidden lg:flex items-center gap-3">
+<div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-full border border-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">partly_cloudy_day</span>
+<span class="text-label-sm font-label-sm text-on-surface">Weather Aware</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-full border border-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-label-sm font-label-sm text-on-surface">AI Powered</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-full border border-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="text-label-sm font-label-sm text-on-surface">Knowledge Driven</span>
+</div>
+</div>
+<!-- Mobile Menu Placeholder -->
+<button class="lg:hidden text-secondary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg md:py-16">
+<!-- Hero Section -->
+<section class="text-center max-w-3xl mx-auto mb-16">
+<h1 class="text-headline-lg-mobile md:text-display-lg font-headline-lg-mobile md:font-display-lg text-on-surface mb-6 tracking-tight">
+                Find the Best Crop for Your Farm
+            </h1>
+<p class="text-body-lg font-body-lg text-secondary">
+                Get AI-powered crop recommendations using soil nutrients, soil pH, farm location, and real-time weather conditions.
+            </p>
+</section>
+<!-- Main Input Card (Bento/Glassmorphism feel) -->
+<section class="max-w-4xl mx-auto mb-24 relative">
+<div class="bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] p-6 md:p-10 ambient-shadow relative z-10">
+<form action="#" class="space-y-8" method="POST">
+<!-- Location -->
+<div>
+<label class="block text-body-md font-body-md font-medium text-on-surface mb-2" for="location">Farm Location</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+</span>
+<input class="premium-input block w-full pl-10 pr-3 py-3 border border-[#E5E7EB] bg-white rounded-lg text-body-md font-body-md text-on-surface placeholder-secondary transition-all outline-none" id="location" name="location" placeholder="e.g., Nashik, Maharashtra" required="" type="text"/>
+</div>
+</div>
+<!-- Nutrients Grid -->
+<div>
+<h3 class="text-body-md font-body-md font-medium text-on-surface mb-4">Soil Nutrients (mg/kg)</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Nitrogen -->
+<div class="bg-white p-4 rounded-lg border border-[#E5E7EB]">
+<label class="flex items-center gap-2 mb-2 text-label-sm font-label-sm text-secondary" for="nitrogen">
+<span class="w-6 h-6 rounded bg-primary/10 flex items-center justify-center text-primary font-bold">N</span>
+                                    Nitrogen
+                                </label>
+<input class="premium-input block w-full py-2 px-3 border border-[#E5E7EB] rounded-md text-body-md font-body-md text-on-surface outline-none" id="nitrogen" min="0" name="nitrogen" placeholder="0" required="" type="number"/>
+<p class="text-[10px] text-tertiary mt-2">Optimal range varies by crop.</p>
+</div>
+<!-- Phosphorus -->
+<div class="bg-white p-4 rounded-lg border border-[#E5E7EB]">
+<label class="flex items-center gap-2 mb-2 text-label-sm font-label-sm text-secondary" for="phosphorus">
+<span class="w-6 h-6 rounded bg-primary/10 flex items-center justify-center text-primary font-bold">P</span>
+                                    Phosphorus
+                                </label>
+<input class="premium-input block w-full py-2 px-3 border border-[#E5E7EB] rounded-md text-body-md font-body-md text-on-surface outline-none" id="phosphorus" min="0" name="phosphorus" placeholder="0" required="" type="number"/>
+<p class="text-[10px] text-tertiary mt-2">Crucial for root development.</p>
+</div>
+<!-- Potassium -->
+<div class="bg-white p-4 rounded-lg border border-[#E5E7EB]">
+<label class="flex items-center gap-2 mb-2 text-label-sm font-label-sm text-secondary" for="potassium">
+<span class="w-6 h-6 rounded bg-primary/10 flex items-center justify-center text-primary font-bold">K</span>
+                                    Potassium
+                                </label>
+<input class="premium-input block w-full py-2 px-3 border border-[#E5E7EB] rounded-md text-body-md font-body-md text-on-surface outline-none" id="potassium" min="0" name="potassium" placeholder="0" required="" type="number"/>
+<p class="text-[10px] text-tertiary mt-2">Aids in disease resistance.</p>
+</div>
+</div>
+</div>
+<!-- Soil pH -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<label class="block text-body-md font-body-md font-medium text-on-surface" for="ph_slider">Soil pH</label>
+<input class="premium-input w-20 py-1 px-2 border border-[#E5E7EB] rounded-md text-body-md font-body-md text-center outline-none" id="ph_number" max="14" min="0" step="0.1" type="number" value="6.5"/>
+</div>
+<div class="relative pt-4 pb-2">
+<input class="w-full" id="ph_slider" max="14" min="0" oninput="document.getElementById('ph_number').value = this.value" step="0.1" type="range" value="6.5"/>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm text-tertiary mt-1">
+<span>0 (Acidic)</span>
+<span>7 (Neutral)</span>
+<span>14 (Alkaline)</span>
+</div>
+</div>
+<!-- Submit CTA -->
+<div class="pt-6 border-t border-[#E5E7EB] flex justify-center">
+<button class="premium-button text-on-primary text-headline-md font-headline-md rounded-lg py-4 px-10 w-full md:w-auto min-w-[300px] flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined">psychology</span>
+                            Get AI Recommendation
+                        </button>
+</div>
+</form>
+</div>
+<!-- Decorative blur behind card -->
+<div class="absolute -inset-4 bg-primary/5 blur-2xl -z-10 rounded-3xl"></div>
+</section>
+<!-- Features Section -->
+<section class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Feature 1 -->
+<div class="bg-[#F9FAFB] p-6 rounded-xl border border-[#E5E7EB] flex flex-col items-start hover:border-primary/30 transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined">thermostat</span>
+</div>
+<h4 class="text-body-md font-body-md font-semibold text-on-surface mb-2">Live Weather Analysis</h4>
+<p class="text-body-md font-body-md text-secondary text-sm">Integrates real-time temperature, humidity, and rainfall data for your location.</p>
+</div>
+<!-- Feature 2 -->
+<div class="bg-[#F9FAFB] p-6 rounded-xl border border-[#E5E7EB] flex flex-col items-start hover:border-primary/30 transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined">model_training</span>
+</div>
+<h4 class="text-body-md font-body-md font-semibold text-on-surface mb-2">AI Crop Prediction</h4>
+<p class="text-body-md font-body-md text-secondary text-sm">Advanced machine learning models analyze your specific soil profile for maximum yield.</p>
+</div>
+<!-- Feature 3 -->
+<div class="bg-[#F9FAFB] p-6 rounded-xl border border-[#E5E7EB] flex flex-col items-start hover:border-primary/30 transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<h4 class="text-body-md font-body-md font-semibold text-on-surface mb-2">Knowledge Base</h4>
+<p class="text-body-md font-body-md text-secondary text-sm">Access detailed cultivation guides and best practices for the recommended crops.</p>
+</div>
+<!-- Feature 4 -->
+<div class="bg-[#F9FAFB] p-6 rounded-xl border border-[#E5E7EB] flex flex-col items-start hover:border-primary/30 transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h4 class="text-body-md font-body-md font-semibold text-on-surface mb-2">Explainable Results</h4>
+<p class="text-body-md font-body-md text-secondary text-sm">Understand exactly why a crop was recommended based on your input parameters.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-surface-variant w-full mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-4 md:mb-0 text-center md:text-left">
+<span class="text-body-lg font-headline-md font-semibold text-primary block mb-1">AgroMind</span>
+<span class="text-body-md font-body-md text-secondary">© 2024 AgroMind AI. Precision Agriculture for a Sustainable Future.</span>
+</div>
+<nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">API Documentation</a>
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Contact Support</a>
+</nav>
+</div>
+</footer>
+<script>
+        // Sync number input with range slider for pH
+        const phSlider = document.getElementById('ph_slider');
+        const phNumber = document.getElementById('ph_number');
+
+        phNumber.addEventListener('input', function() {
+            let val = parseFloat(this.value);
+            if(val < 0) val = 0;
+            if(val > 14) val = 14;
+            phSlider.value = val;
+        });
+    </script>
+</body></html>
