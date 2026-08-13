@@ -11,10 +11,11 @@ services:
         value: 3.10.0
 
   # React Frontend Static Site
-  - type: static
+  - type: web
     name: agrimind-frontend
+    runtime: static
     buildCommand: npm install && npm run build
-    publishDir: dist
+    staticPublishPath: dist
     rootDir: frontend
     routes:
       - type: rewrite
